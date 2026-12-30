@@ -47,3 +47,21 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+# Büyük R veri dosyaları
+*.rds
+
+# Devasa tam tablolar ve 300 genlik uzun listeler
+results/*_limma_tum.csv
+results/*_limma_sembollu.csv
+results/*_300_ortak_gen.csv
+
+# RStudio / R çalışma alanı kalıntıları (isteğe bağlı)
+.Rproj.user/
+.Rhistory
+.RData
+
+git rm --cached datas/GSE62452_ham_veri.rds datas/GSE62452_analiz_sonuclari.rds datas/cekirdek_panel_secimi.rds
+git rm --cached results/GSE62452_limma_tum.csv results/GSE62452_limma_sembollu.csv results/GO_BP_300_ortak_gen.csv results/KEGG_300_ortak_gen.csv
+git add .gitignore
+git commit -m "Exclude large rds and full csv files"
+git push origin main
